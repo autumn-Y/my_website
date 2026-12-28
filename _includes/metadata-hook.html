@@ -1,0 +1,13 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script>
+  /* 첫 방문은 밝은 모드, 이후에는 방문자가 고른 모드를 따른다 */
+  if (!localStorage.getItem('theme-init')) {
+    localStorage.setItem('theme-init', '1');
+    if (!localStorage.getItem('theme')) {
+      localStorage.setItem('theme', 'light');
+      document.documentElement.dataset.bsTheme = 'light';
+      document.documentElement.setAttribute('data-theme-persisted', '');
+    }
+  }
+</script>

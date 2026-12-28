@@ -1,0 +1,108 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}',
+  $font-family-base: ('Pretendard', 'Source Sans Pro', 'Microsoft Yahei', sans-serif),
+  $font-family-heading: ('Pretendard', Lato, 'Microsoft Yahei', sans-serif)
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* 청회색 */
+:root[data-bs-theme='light'] {
+  --sidebar-bg: #e8eef2;
+  --sidebar-border-color: #dbe4ea;
+  --sidebar-muted-color: #4d5c66;
+  --sidebar-active-color: #2f4d5f;
+  --sidebar-hover-bg: #dae4ea;
+  --link-color: #3f6074;
+}
+
+:root[data-bs-theme='dark'] {
+  --sidebar-bg: #232d34;
+  --sidebar-border-color: #2e3a43;
+  --sidebar-muted-color: #9aa8b0;
+  --sidebar-hover-bg: #2c3942;
+  --link-color: #9cc0d4;
+}
+
+/* 잔잔한 움직임 */
+@media (prefers-reduced-motion: no-preference) {
+  #post-list .card-wrapper {
+    animation: card-up 0.6s ease backwards;
+    transition: translate 0.25s ease;
+
+    @for $i from 2 through 6 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{($i - 1) * 0.1}s;
+      }
+    }
+
+    &:hover {
+      translate: 0 -4px;
+    }
+  }
+
+  @keyframes card-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
+
+#topbar-title,
+.pagination {
+  font-family: 'Pretendard', sans-serif;
+}
+
+/* 이름과 제목은 고운바탕 */
+#sidebar .site-title,
+main h1,
+main h2,
+main h3,
+main h4 {
+  font-family: 'Gowun Batang', 'Batang', serif;
+  font-weight: 700;
+}
+
+/* 태그·아카이브의 숫자와 날짜도 Pretendard */
+.tag span,
+#tags .tag span,
+#archives,
+#archives .date,
+#archives .date.day,
+#archives .date.month,
+#archives .year {
+  font-family: 'Pretendard', sans-serif !important;
+}
+
+/* 아카이브: 연도 원을 세로줄에 고정하고 숫자 모양을 통일 */
+#archives .year {
+  font-weight: 600;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+
+  &::after {
+    position: absolute;
+    left: 75px;
+    top: 16px;
+    box-sizing: border-box;
+  }
+}
+
+#archives .date.day,
+#archives .date.month {
+  font-size: 0.95rem !important;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted-color) !important;
+}
